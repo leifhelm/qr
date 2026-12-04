@@ -37,6 +37,12 @@ preview/dark.png: build/qr.min | preview
 	qrencode -8 -l L -t PNG -s 3 --foreground=E6E6E6 --background=00000000 -o $@ < $<
 
 
+.PHONY: test
+test: build/qr.min
+	build/qr.min --png > build/test.png
+	zbarimg --raw --oneshot -Sbinary build/test.png > build/test.bin
+	diff build/test.bin build/qr.min
+
 .PHONY: clean
 clean:
 	rm -rf build

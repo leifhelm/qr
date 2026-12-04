@@ -80,6 +80,7 @@
               gnumake
 
               qrencode
+              zbar
               texliveFull
               ghostscript_headless
               typst
