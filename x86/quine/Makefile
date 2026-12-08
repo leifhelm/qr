@@ -52,10 +52,12 @@ build/print.pdf: print.typ build/card.svg build/postcard-back.svg
 	typst compile $< $@
 
 .PHONY: test
-test: build/qr.min
+test: build/qr.min build/print.pdf
 	build/qr.min --png > build/test.png
-	zbarimg --raw --oneshot -Sbinary build/test.png > build/test.bin
+	zbarimg --raw --oneshot -Sbinary -Sdisable -Sqrcode.enable build/test.png > build/test.bin
+	zbarimg --raw --oneshot -Sbinary -Sdisable -Sqrcode.enable build/print.pdf > build/print.bin
 	diff build/test.bin build/qr.min
+	diff build/print.bin build/qr.min
 
 .PHONY: clean
 clean:
