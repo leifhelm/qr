@@ -42,7 +42,7 @@
               }:
               buildPythonPackage {
                 pname = "pydeflate";
-                version = "0.1.0-e0061df";
+                version = "0.1.0-unstable-2025-08-25";
                 src = fetchFromGitHub {
                   owner = "Nowam";
                   repo = "pydeflate";
