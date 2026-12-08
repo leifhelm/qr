@@ -13,7 +13,7 @@ LD_FLAGS ?= --static --no-dynamic-linker -n -T ../common/script.ld
 OBJCOPY ?= objcopy
 
 .PHONY: all
-all: preview/light.png preview/dark.png
+all: preview/light.png preview/dark.png build/print.pdf
 
 build:
 	mkdir -p build
@@ -36,6 +36,20 @@ preview/light.png: build/qr.min | preview
 preview/dark.png: build/qr.min | preview
 	qrencode -8 -l L -t PNG -s 3 --foreground=E6E6E6 --background=00000000 -o $@ < $<
 
+build/qr.png: build/qr.min
+	qrencode -8 -l L -v 40 -t PNG -s 1 -o $@ < $<
+
+build/card.png: Card.xcf build/qr.png
+	./gimp-export.sh $< $@
+
+build/postcard-back.png: postcard-back.xcf | build
+	./gimp-export.sh $< $@
+
+build/%.svg: build/%.png
+	./png2svg.py $< $@
+
+build/print.pdf: print.typ build/card.svg build/postcard-back.svg
+	typst compile $< $@
 
 .PHONY: test
 test: build/qr.min

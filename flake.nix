@@ -85,6 +85,7 @@
               ghostscript_headless
               typst
               tinymist
+              gimp
 
               qqwing
               pkgsCross.aarch64-multiplatform.pkgsBuildTarget.gcc
@@ -99,6 +100,7 @@
                   segno
                   pydeflate
                   qrcode
+                  pillow
                 ]
               ))
             ]
