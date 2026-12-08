@@ -40,13 +40,13 @@ build/qr.png: build/qr.min
 	qrencode -8 -l L -v 40 -t PNG -s 1 -o $@ < $<
 
 build/card.png: Card.xcf build/qr.png
-	./gimp-export.sh $< $@
+	../../common/gimp-export.sh $< $@
 
 build/postcard-back.png: postcard-back.xcf | build
-	./gimp-export.sh $< $@
+	../../common/gimp-export.sh $< $@
 
 build/%.svg: build/%.png
-	./png2svg.py $< $@
+	../../common/png2svg.py $< $@
 
 build/print.pdf: print.typ build/card.svg build/postcard-back.svg
 	typst compile $< $@

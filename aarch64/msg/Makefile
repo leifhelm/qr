@@ -50,6 +50,15 @@ preview/light.svg: build/$(EXE) | preview
 preview/dark.svg: build/$(EXE) | preview
 	qrencode -8 -l M -t SVG --svg-path --foreground=E6E6E6 --background=00000000 -o $@ < $<
 
+build/sticker.png: sticker.xcf build/$(EXE).png
+	../../common/gimp-export.sh $< $@
+
+build/%.svg: build/%.png
+	../../common/png2svg.py $< $@
+
+build/print.pdf: print.typ build/sticker.svg
+	typst compile $< $@
+
 .PHONY: clean
 clean:
 	rm -rf build
