@@ -15,7 +15,7 @@ EXE = msg
 GS_ARGS=-dBATCH -dNOPAUSE -dHaveTransparency=false -sDEVICE=pdfwrite -dNoOutputFonts
 
 .PHONY: all
-all: build/$(EXE).pdf preview/light.svg preview/dark.svg
+all: build/$(EXE).pdf preview/light.svg preview/dark.svg build/$(EXE).png
 
 build:
 	mkdir -p build
@@ -34,6 +34,9 @@ build/$(EXE).svg: build/$(EXE)
 
 build/$(EXE).pdf: $(EXE).typ build/$(EXE).svg
 	typst compile $< $@
+
+build/$(EXE).png: build/$(EXE)
+	qrencode -8 -l M -t PNG -s 1 -o $@ < $<
 
 build/$(EXE)-print.pdf: build/$(EXE).pdf
 	gs $(GS_ARGS) -o $@ $^

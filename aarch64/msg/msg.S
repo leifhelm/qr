@@ -9,8 +9,7 @@ elf_start:
     .byte 0x01                  // endianness (little)
     .byte 0x01                  // version
     .byte 0x00                  // os abi (System V)
-    .byte 0x00                  // abi version
-    .skip 7                     // padding
+    .ascii "realleif"           // abi version + padding
     .2byte 0x02                     // type (EXEC)
     .2byte 0xb7                     // machine (aarch64)
     .4byte 1                        // elf version -- free realestate
